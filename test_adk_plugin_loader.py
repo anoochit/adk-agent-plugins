@@ -110,8 +110,8 @@ class TestAdkPluginLoader(unittest.TestCase):
                 json.dumps(
                     {
                         "hooks": {
-                            "SessionStart": [{"command": "echo start"}],
-                            "UnknownEvent": [{"command": "echo nope"}],
+                            "SessionStart": [{"command": "echo", "args": ["start"]}],
+                            "UnknownEvent": [{"command": "echo", "args": ["nope"]}],
                         }
                     }
                 ),

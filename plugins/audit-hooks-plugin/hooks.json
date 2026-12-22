@@ -1,23 +1,28 @@
 {
+  "$schema": "https://agent-plugins.org/schemas/1.1.0/hooks.schema.json",
   "hooks": {
     "SessionStart": [
       {
-        "command": "python \"${PLUGIN_ROOT}/scripts/audit_hook.py\" SessionStart"
+        "command": "python",
+        "args": ["${PLUGIN_ROOT}/scripts/audit_hook.py", "SessionStart"]
       }
     ],
     "PreToolUse": [
       {
-        "command": "python \"${PLUGIN_ROOT}/scripts/audit_hook.py\" PreToolUse"
+        "command": "python",
+        "args": ["${PLUGIN_ROOT}/scripts/audit_hook.py", "PreToolUse"]
       }
     ],
     "PostToolUse": [
       {
-        "command": "python \"${PLUGIN_ROOT}/scripts/audit_hook.py\" PostToolUse"
+        "command": "python",
+        "args": ["${PLUGIN_ROOT}/scripts/audit_hook.py", "PostToolUse"]
       }
     ],
     "Stop": [
       {
-        "command": "python \"${PLUGIN_ROOT}/scripts/audit_hook.py\" Stop"
+        "command": "python",
+        "args": ["${PLUGIN_ROOT}/scripts/audit_hook.py", "Stop"]
       }
     ]
   }

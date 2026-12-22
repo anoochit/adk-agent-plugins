@@ -5,6 +5,21 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [Unreleased]
+
+### Features
+
+- Upgrade plugin manifests, MCP, and hooks configurations to target `agent-plugins.org` Spec v1.1.0.
+- Migrate portable hooks to a secure, shell-free execution model using separate commands and arguments to eliminate execution risks.
+- Enforce environment variable compliance by automatically setting `PLUGIN_ROOT` and `PLUGIN_DATA` on all tool connection subprocesses.
+- Ensure the `PLUGIN_DATA` directory is created automatically on hook initialization to guarantee robust event logging.
+- Refactor default working directory behavior in the MCP tool loader to fall back to the agent process current working directory, enabling tools to target the active workspace.
+- Modularize the repository structure to cleanly isolate plugins, agent loading modules, and unit tests.
+
+### Fixes
+
+- Remove environment-specific hardcoded absolute paths from default skill definitions, replacing them with dynamic instruction guidelines.
+
 ## [0.4.0] - 2025-01-24
 
 ### Features

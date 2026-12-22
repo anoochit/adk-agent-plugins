@@ -1,0 +1,1 @@
+{"timestamp": "2026-12-22T13:57:22.088579+00:00", "event": "SessionStart", "payload": {"hook_event_name": "SessionStart", "session_id": "s1", "cwd": "."}}

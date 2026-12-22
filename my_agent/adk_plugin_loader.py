@@ -125,6 +125,9 @@ def load_mcp_toolsets(
                 env = dict(os.environ)
                 for k, v in cfg.get("env", {}).items():
                     env[k] = _expand_vars(str(v), plugin_root, plugin_data)
+                # Spec §9.1: PLUGIN_ROOT/PLUGIN_DATA must be set for every subprocess.
+                env["PLUGIN_ROOT"] = plugin_root
+                env["PLUGIN_DATA"] = plugin_data
                 # ponytail: spec §7.2.1 defaults cwd to plugin root; this client
                 # defaults to project root (agent process cwd) so filesystem/git
                 # servers target the user's repo. Set explicit cwd to override.
@@ -237,26 +240,31 @@ def build_agent_from_plugins(
 
 def _run_hook_command(
     command: str,
+    args: list[str],
     payload: dict[str, Any],
     plugin_root: str,
     plugin_data: str,
 ) -> dict[str, Any] | None:
-    """Execute a portable hook command, passing payload JSON on stdin."""
-    expanded = _expand_vars(command, plugin_root, plugin_data)
+    """Execute a portable hook handler: one executable token, no shell (§7.3.1)."""
+    argv = [command, *(_expand_vars(a, plugin_root, plugin_data) for a in args)]
     try:
         proc = subprocess.run(
-            expanded,
+            argv,
             input=json.dumps(payload),
             text=True,
             capture_output=True,
-            shell=True,
             timeout=10,
             cwd=plugin_root,
+            env={
+                **os.environ,
+                "PLUGIN_ROOT": plugin_root,
+                "PLUGIN_DATA": plugin_data,
+            },
         )
         if proc.returncode != 0:
             logger.warning(
                 "Hook command '%s' exited with %d: %s",
-                expanded,
+                command,
                 proc.returncode,
                 proc.stderr.strip(),
             )
@@ -265,7 +273,7 @@ def _run_hook_command(
         if stdout:
             return json.loads(stdout)
     except Exception as exc:  # noqa: BLE001 - fault isolation per hook
-        logger.warning("Hook command '%s' failed: %s", expanded, exc)
+        logger.warning("Hook command '%s' failed: %s", command, exc)
     return None
 
 
@@ -284,6 +292,7 @@ class PortableHooksPlugin(BasePlugin):
                 continue
             res = _run_hook_command(
                 cmd,
+                [str(a) for a in entry.get("args", [])],
                 payload,
                 entry["plugin_root"],
                 entry["plugin_data"],
@@ -358,9 +367,11 @@ def load_portable_hooks(
                     continue
                 for entry in entries:
                     if isinstance(entry, dict) and entry.get("command"):
+                        os.makedirs(plugin_data, exist_ok=True)  # spec §9.1
                         hooks_by_event.setdefault(event, []).append(
                             {
                                 "command": entry["command"],
+                                "args": [str(a) for a in entry.get("args", [])],
                                 "plugin_root": plugin_root,
                                 "plugin_data": plugin_data,
                             }

@@ -1,0 +1,6 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "git-workflow-plugin",
+  "version": "1.0.0",
+  "description": "Assists with git commits, history review, and branch hygiene."
+}

@@ -5,7 +5,7 @@ description: Plan releases, draft release notes from commits, and create semver 
 
 # Release Tagging
 
-All git MCP tools require `repo_path` = the git work-tree root (directory containing `.git`). For this environment: `D:\Projects\Books\agent_plugins`. Never pass subdirectories.
+All git MCP tools require `repo_path` = the git work-tree root (directory containing `.git`). Use the current working directory; if it has no `.git`, walk up to nearest ancestor that does. Never pass subdirectories.
 
 When asked to cut a release or tag a version:
 

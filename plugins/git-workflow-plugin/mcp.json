@@ -4,18 +4,12 @@
     "git-log": {
       "type": "stdio",
       "command": "uvx",
-      "args": ["mcp-server-git", "--repository", "${PLUGIN_ROOT}"],
-      "cwd": "${PLUGIN_ROOT}",
-      "env": {
-        "PLUGIN_ROOT": "${PLUGIN_ROOT}",
-        "PLUGIN_DATA": "${PLUGIN_DATA}"
-      }
+      "args": ["mcp-server-git"]
     },
     "filesystem": {
       "type": "stdio",
       "command": "npx",
-      "args": ["-y", "@modelcontextprotocol/server-filesystem", "${PLUGIN_ROOT}"],
-      "cwd": "${PLUGIN_ROOT}"
+      "args": ["-y", "@modelcontextprotocol/server-filesystem", "."]
     }
   }
 }

@@ -5,7 +5,7 @@ description: Create, name, merge, and clean up git branches for feature and fix 
 
 # Branch Workflow
 
-All git MCP tools require `repo_path` = the git work-tree root (directory containing `.git`). For this environment: `D:\Projects\Books\agent_plugins`. Never pass subdirectories.
+All git MCP tools require `repo_path` = the git work-tree root (directory containing `.git`). Use the current working directory; if it has no `.git`, walk up to nearest ancestor that does. Never pass subdirectories.
 
 When asked to start, merge, or clean up work on a branch:
 

@@ -125,8 +125,13 @@ def load_mcp_toolsets(
                 env = dict(os.environ)
                 for k, v in cfg.get("env", {}).items():
                     env[k] = _expand_vars(str(v), plugin_root, plugin_data)
-                cwd = _expand_vars(
-                    cfg.get("cwd", "${PLUGIN_ROOT}"), plugin_root, plugin_data
+                # ponytail: spec §7.2.1 defaults cwd to plugin root; this client
+                # defaults to project root (agent process cwd) so filesystem/git
+                # servers target the user's repo. Set explicit cwd to override.
+                cwd = (
+                    _expand_vars(cfg["cwd"], plugin_root, plugin_data)
+                    if "cwd" in cfg
+                    else os.getcwd()
                 )
                 toolsets.append(
                     McpToolset(

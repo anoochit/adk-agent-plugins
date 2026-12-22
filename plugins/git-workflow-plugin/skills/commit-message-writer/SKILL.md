@@ -5,7 +5,7 @@ description: Draft conventional commit messages from staged changes and recent h
 
 # Commit Message Writer
 
-All git MCP tools require `repo_path` = the git work-tree root (directory containing `.git`). For this environment: `D:\Projects\Books\agent_plugins`. Never pass subdirectories.
+All git MCP tools require `repo_path` = the git work-tree root (directory containing `.git`). Use the current working directory; if it has no `.git`, walk up to nearest ancestor that does. Never pass subdirectories.
 
 When asked to write a commit message:
 1. Check `git_status` first, then `git_diff_staged` — never guess the diff.

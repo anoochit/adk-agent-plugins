@@ -25,18 +25,19 @@ _VAR_PATTERN = re.compile(r"\$\{(PLUGIN_ROOT|PLUGIN_DATA)\}")
 
 _KNOWN_MANIFEST_FIELDS = frozenset(
     {
+        # Agent Plugins 1.1.0 manifest schema (spec §5.2, closed set)
         "$schema",
         "name",
+        "displayName",
         "version",
         "description",
         "author",
-        "license",
         "homepage",
         "repository",
+        "license",
+        "privacyPolicyUrl",
+        "termsOfServiceUrl",
         "keywords",
-        "skills",
-        "mcpServers",
-        "hooks",
         "extensions",
     }
 )

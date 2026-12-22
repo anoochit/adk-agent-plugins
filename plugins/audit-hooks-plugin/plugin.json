@@ -1,6 +1,12 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.1.0/plugin.schema.json",
   "name": "audit-hooks-plugin",
-  "version": "1.0.0",
-  "description": "ADK runtime hooks that audit model calls and tool invocations."
+  "displayName": "Audit Hooks",
+  "version": "1.1.0",
+  "description": "ADK runtime hooks that audit model calls and tool invocations.",
+  "author": {
+    "name": "Anuchit Chalothorn",
+    "email": "anoochit@gmail.com"
+  },
+  "keywords": ["audit", "hooks", "logging", "adk", "compliance"]
 }
